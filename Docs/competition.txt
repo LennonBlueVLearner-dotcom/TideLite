@@ -1,0 +1,19 @@
+Order: boat / dolphin / crate / swimmer. Warm-up 3.2 s, measured 16 s.
+P0 boats=1 hz=20 updates=320 slots=16 visitsCap=2400 offered=91/10/46/36
+  strength   dispatch% 100.0  83.1 100.0 100.0 | >=1mm% 100.0  83.1 100.0 100.0 | all4%  83.1 | visits avg 1817.3 peak 2313 | full% 100.0 | skipped/update 0.00
+  protected  dispatch% 100.0 100.0 100.0 100.0 | >=1mm% 100.0  95.3 100.0 100.0 | all4%  95.3 | visits avg 1845.1 peak 2378 | full% 96.9 | skipped/update 0.00
+P0 boats=4 hz=20 updates=320 slots=16 visitsCap=2400 offered=364/10/46/36
+  strength   dispatch% 100.0  35.3   0.0  39.7 | >=1mm% 100.0  35.3   0.0  39.7 | all4%   0.0 | visits avg 1205.0 peak 1449 | full% 100.0 | skipped/update 0.00
+  protected  dispatch% 100.0 100.0 100.0 100.0 | >=1mm% 100.0  95.3 100.0 100.0 | all4%  95.3 | visits avg 1311.8 peak 1929 | full% 96.9 | skipped/update 0.00
+P1 boats=1 hz=25 updates=400 slots=28 visitsCap=6200 offered=91/10/44/36
+  strength   dispatch% 100.0  99.5 100.0 100.0 | >=1mm% 100.0  95.0 100.0 100.0 | all4%  95.0 | visits avg 5990.1 peak 6200 | full% 22.5 | skipped/update 1.01
+  protected  dispatch% 100.0 100.0 100.0 100.0 | >=1mm% 100.0  95.0 100.0 100.0 | all4%  95.0 | visits avg 5990.3 peak 6200 | full% 22.5 | skipped/update 1.01
+P1 boats=4 hz=25 updates=400 slots=28 visitsCap=6200 offered=364/10/44/36
+  strength   dispatch% 100.0  53.5   1.8  84.3 | >=1mm% 100.0  53.5   1.8  84.3 | all4%   1.5 | visits avg 4034.1 peak 4551 | full% 100.0 | skipped/update 0.00
+  protected  dispatch% 100.0 100.0 100.0 100.0 | >=1mm% 100.0  95.0 100.0 100.0 | all4%  95.0 | visits avg 3955.5 peak 5142 | full% 96.5 | skipped/update 0.00
+P2 boats=1 hz=30 updates=480 slots=48 visitsCap=14500 offered=91/10/48/37
+  strength   dispatch% 100.0 100.0 100.0 100.0 | >=1mm% 100.0  95.8 100.0 100.0 | all4%  95.8 | visits avg 10705.3 peak 12912 | full% 0.0 | skipped/update 0.00
+  protected  dispatch% 100.0 100.0 100.0 100.0 | >=1mm% 100.0  95.8 100.0 100.0 | all4%  95.8 | visits avg 10705.3 peak 12912 | full% 0.0 | skipped/update 0.00
+P2 boats=4 hz=30 updates=480 slots=48 visitsCap=14500 offered=364/10/48/37
+  strength   dispatch% 100.0  79.0  89.6 100.0 | >=1mm% 100.0  79.0  89.6 100.0 | all4%  70.0 | visits avg 14172.2 peak 14500 | full% 100.0 | skipped/update 0.73
+  protected  dispatch% 100.0 100.0 100.0 100.0 | >=1mm% 100.0  95.8 100.0 100.0 | all4%  95.8 | visits avg 13982.8 peak 14500 | full% 96.0 | skipped/update 0.57

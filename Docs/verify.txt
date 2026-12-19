@@ -1,0 +1,4 @@
+PASS 1053461 assertions. Ocean state: 3940 bytes
+tier=0 side=81 vertexBytes=131220 samples=1600 p50_us=37.90 p95_us=43.60 visits_avg=1983.3 peak=2400 checksum=1793.573
+tier=1 side=113 vertexBytes=255380 samples=1600 p50_us=78.40 p95_us=89.50 visits_avg=5442.1 peak=6200 checksum=1792.627
+tier=2 side=145 vertexBytes=420500 samples=1600 p50_us=116.80 p95_us=146.60 visits_avg=9595.1 peak=13870 checksum=1791.648
