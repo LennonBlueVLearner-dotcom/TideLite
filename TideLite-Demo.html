@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>TideLite · 海面交互实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#12383e;--deep:#095d62;--muted:#58757b;--line:#d8e4e2}
+body{margin:0;background:#f8faf7;color:var(--ink);font:14px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(298px,27vw,368px);min-height:100dvh}
+#stage{position:sticky;top:0;height:100dvh;overflow:hidden;background:#125d76;isolation:isolate;color:white}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#stage:after{content:"";position:absolute;inset:0;background:linear-gradient(#02344966,transparent 21%,transparent 80%,#002c3f66);pointer-events:none}
+header,.hud,#hint,#error{position:absolute;z-index:1}
+header{top:28px;left:30px;display:flex;align-items:center;gap:13px;pointer-events:none}
+header svg{width:44px;height:44px}
+header b{display:block;font-size:23px;line-height:1.24;letter-spacing:.5px;font-weight:600}
+header small{font-size:10px;letter-spacing:2.4px;opacity:.86}
+button,select,input{font:inherit;cursor:pointer;accent-color:var(--deep)}
+button{color:inherit;border:0;padding:0;background:transparent;transition:background .16s,color .16s}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e5a632;outline-offset:2px}
+#pause{position:absolute;z-index:2;top:30px;right:28px;border:1px solid #ffffff5a;background:#082f3d66;backdrop-filter:blur(12px);border-radius:100px;padding:9px 18px;display:flex;gap:9px;align-items:center}
+.hud{bottom:26px;left:4%;width:92%;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+#views{display:flex;background:#073a48ba;box-shadow:0 6px 30px #023a5030;backdrop-filter:blur(16px);padding:5px;border-radius:14px;gap:3px}
+#views button{border-radius:10px;padding:10px clamp(12px,1.7vw,24px);white-space:nowrap}
+#views button:hover,#pause:hover{background:#1b6276}
+#views button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+#hint{bottom:95px;width:100%;text-align:center;font-size:12px;pointer-events:none;text-shadow:0 1px 5px #043049}
+#error{left:7%;top:35%;width:86%;color:#193f4e;background:white;padding:18px;border-radius:12px}
+aside{padding:clamp(24px,2.4vw,36px);display:flex;flex-direction:column;justify-content:center}
+h1{font-size:23px;margin:5px 0 8px;font-weight:650;letter-spacing:.5px}
+.eyebrow{font-size:10px;color:#247673;font-weight:700;letter-spacing:2.1px}
+p{margin:0;color:var(--muted);font-size:13px}
+section{padding:19px 0;border-bottom:1px solid var(--line)}
+h2{font-size:14px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;font-weight:650}
+.choices{display:flex;border-radius:10px;background:#e6edeb;padding:4px;gap:4px}
+.choices button{flex:1;font-size:13px;font-weight:500;border-radius:7px;padding:8px 0;white-space:nowrap;color:var(--muted)}
+.choices button[aria-pressed=true]{background:var(--deep);color:white}
+.row{display:flex;justify-content:space-between;align-items:center}
+.slider{margin-top:14px;font-size:13px;display:block}
+output{color:var(--deep);font-weight:600}
+input[type=range]{margin:5px 0 0;height:14px;width:100%}
+#sources{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}
+#sources label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;white-space:nowrap}
+#sources input{height:16px;width:16px;margin:0}
+#difference{font-size:12px;display:flex;gap:6px;align-items:center;font-weight:400;cursor:pointer}
+#difference input{margin:0;width:15px;height:15px}
+#text{font-size:12px;min-height:38px;margin-top:13px}
+#numbers{padding-top:15px;font-size:12px;line-height:2;color:var(--muted)}
+#numbers b{color:var(--ink);font-weight:600}
+#budget{height:5px;margin:6px 0;background:#e1e9e7;border-radius:6px;overflow:hidden}
+#fill{height:100%;background:#269488;transition:width .15s}
+.last{padding:14px 0 0;font-size:11px;line-height:1.6;letter-spacing:.1px}
+@media(max-height:760px) and (min-width:771px){aside{padding:18px 23px}section{padding:12px 0}h1{font-size:21px}.slider{margin-top:9px}#numbers,.last{padding-top:8px}#text{margin-top:9px}}
+@media(max-width:770px){main{display:block}#stage{height:55dvh;min-height:335px;position:relative}aside{padding:23px}header{left:15px;top:15px;gap:8px}header b{font-size:17px}header small{font-size:9px}header svg{width:34px}#pause{top:16px;right:14px;padding:8px 12px;font-size:12px}.hud{bottom:12px;width:100%;left:0}#hint{bottom:70px;font-size:11px}#views button{font-size:12px;padding:10px clamp(8px,3vw,19px)}#sources{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}#sources label{min-height:34px}#text{min-height:0}.choices button{padding:11px 0}input[type=range]{height:24px}}
+</style>
+</head>
+<body>
+<main>
+<div id="stage">
+<canvas id="water" aria-label="可旋转的三维海面与四种行为扰动"></canvas>
+<header><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 20Q11 14 18 18T33 18T45 18M5 28Q11 22 18 26T33 26T45 26M5 36Q11 30 18 34T33 34T45 34"/><circle cx="34" cy="8.5" r="3" fill="currentColor" stroke="none"/></svg><div><b>TideLite</b><small>OCEAN LAB　/　01</small></div></header>
+<button id="pause">Ⅱ　暂停</button>
+<div id="hint">拖动旋转 · 滚轮缩放 · 选择下方视角跟随</div>
+<div class="hud"><div id="views" role="group" aria-label="跟随视角">
+<button aria-pressed="true">全景</button><button>快艇</button><button>海豚</button><button>木箱</button><button>泳者</button>
+</div></div>
+<div id="error" hidden role="alert"></div>
+</div>
+<aside>
+<div class="eyebrow">WAVE STUDY　·　UE 5</div>
+<h1>海面交互实验</h1>
+<p>调节海况，再跟随物体观察局部波纹。</p>
+<section>
+<h2>基础海况</h2>
+<div class="choices" id="presets" role="group" aria-label="基础海况"><button>静水</button><button>微浪</button><button>涌浪</button><button>风浪</button></div>
+<label class="slider"><span class="row">主浪振幅 <output id="ampValue"></output></span><input type="range" id="amp" min="0" max="90" value="12"></label>
+<label class="slider"><span class="row">主浪波长 <output id="lengthValue"></output></span><input type="range" id="length" min="4" max="32" step=".5" value="12"></label>
+<label class="slider"><span class="row">传播方向 <output id="angleValue"></output></span><input type="range" id="angle" min="-180" max="180" value="17"></label>
+</section>
+<section>
+<h2>水面反馈<label id="difference"><input id="delta" type="checkbox">突出高度差</label></h2>
+<div id="sources">
+<label><input type="checkbox" checked>快艇尾浪</label>
+<label><input type="checkbox" checked>海豚出入水</label>
+<label><input type="checkbox" checked>木箱浮动</label>
+<label><input type="checkbox" checked>左右划水</label>
+</div>
+<p id="text" aria-live="polite"></p>
+</section>
+<section>
+<h2>计算预算</h2>
+<div class="choices" id="tiers" role="group" aria-label="计算预算"><button>省电</button><button>均衡</button><button>精细</button></div>
+<div id="numbers">
+<div class="row">网格与更新频率 <b id="grid"></b></div>
+<div class="row">事件池占用 <b id="slots"></b></div>
+<div class="row">本次局部顶点访问 <b id="cost"></b></div>
+<div id="budget"><div id="fill"></div></div>
+</div>
+</section>
+<p class="last">使用插件同源 C++ 水面核心和演示专用渲染。计数只涵盖模拟，不能代表手机帧率。</p>
+</aside>
+</main>
+<script>
+"use strict";
+// Local metres, X forward, Y port, Z up. The caller applies the rigid transform.
+function tideModel(type, phase, tri) {
+  const {cos, sin, PI, hypot} = Math, tau = 2*PI, sides = [-1,1];
+  const add = (a,b) => a.map((v,i)=>v+b[i]), mul = (a,k) => a.map(v=>v*k);
+  const cross = ([x,y,z],[i,j,k]) => [y*k-z*j,z*i-x*k,x*j-y*i];
+  const unit = a => mul(a,1/hypot(...a));
+  const q = (a,b,c,d,col) => {tri(a,b,c,col); tri(a,c,d,col)};
+  const ring = (p,u,v,n) => Array.from({length:n},(_,i)=>{
+    const t = i*tau/n;
+    return add(add(p,mul(u,cos(t))),mul(v,sin(t)));
+  });
+  const section = (x,y,z,ry,rz,n=8,roll=0) =>
+    ring([x,y,z],[0,ry*cos(roll),ry*sin(roll)],[0,-rz*sin(roll),rz*cos(roll)],n);
+  function cap(a,col,reverse) {
+    for (let i=2;i<a.length;i++)
+      if (reverse) tri(a[0],a[i],a[i-1],col);
+      else tri(a[0],a[i-1],a[i],col);
+  }
+  function link(a,b,col) {
+    for (let i=0;i<a.length;i++) {
+      const j = (i+1)%a.length;
+      q(a[i],a[j],b[j],b[i],typeof col==='string' ? col : col[i]);
+    }
+  }
+  function solid(a,b,col) {
+    cap(a,col,true); link(a,b,col); cap(b,col,false);
+  }
+  const rect = (x,y,z,w,h) => [[x,y-w,z-h],[x,y+w,z-h],[x,y+w,z+h],[x,y-w,z+h]];
+  const box = (x,y,z,l,w,h,col) =>
+    solid(rect(x-l/2,y,z,w/2,h/2),rect(x+l/2,y,z,w/2,h/2),col);
+  // Tapered appendages and square-section beams share an orthonormal frame.
+  function rod(a,b,r,col,t=r,n=4) {
+    const dir = unit(add(b,mul(a,-1)));
+    const u = unit(cross(Math.abs(dir[2])>.96 ? [0,1,0] : [0,0,1],dir));
+    const v = cross(dir,u);
+    const end = (p,k) => n===4 ?
+      [[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>add(add(p,mul(u,i*k)),mul(v,j*k))) :
+      ring(p,mul(u,k),mul(v,k),n);
+    solid(end(a,r),end(b,t),col);
+  }
+  if (type===0) {
+    const ivory='#fff7e8', orange='#f75b19', rubber='#162b38', trim='#aac7cb';
+    // Waterline, flare, sheer stripe, rub rail and inset walking deck.
+    let prev;
+    for (const [x,w,z] of [[-1.83,.67,.47],[-1.51,.81,.49],[.43,.825,.50],
+                           [1.24,.65,.57],[1.83,.32,.66],[2.15,.028,.74]]) {
+      const edge = [[0,-.39],[.72,-.17],[.94,z-.28],[1,z-.13],[1,z-.073],[.98,z],[.85,z]];
+      const shape = edge.concat(edge.slice(1).reverse().map(([y,h])=>[-y,h]));
+      const row = shape.map(([y,h])=>[x,y*w,h]);
+      const bands = [rubber,ivory,orange,rubber,ivory,ivory];
+      if (!prev) cap(row,ivory,true);
+      else link(prev,row,[...bands,'#dfd9c5',...bands.reverse()]);
+      prev = row;
+    }
+    cap(prev,ivory,false);
+    box(-2.01,0,.16,.34,.42,.91,rubber);
+    box(-2.01,0,.48,.38,.45,.07,orange);
+    box(-1.44,0,.625,.38,1.10,.31,ivory);
+    box(-1.44,0,.795,.39,1.11,.075,'#df8748');
+    box(-.04,0,.63,1.81,1.20,.31,ivory);
+    const pane = (z,a,b,w) => [[a,-w,z],[b,-w,z],[b,w,z],[a,w,z]];
+    const low=pane(.78,-.90,.82,.576), high=pane(1.27,-.77,.405,.495);
+    link(low,high,['#185165','#287588','#185165','#104156']);
+    for (let i=0;i<4;i++) rod(low[i],high[i],.036,ivory);
+    rod([.82,0,.78],[.405,0,1.27],.022,ivory);
+    box(-.18,0,1.29,1.51,1.27,.090,ivory);
+    box(-.18,0,1.356,1.47,1.23,.068,orange);
+    box(-.13,0,1.40,.62,.72,.052,ivory);
+    box(-.13,0,1.43,.52,.62,.033,'#20536a');
+    rod([-.78,0,1.39],[-.95,0,1.91],.017,rubber);
+    box(-.95,0,1.90,.063,.063,.10,ivory);
+    for (const s of sides) {
+      box(-.05,s*.54,1.035,.052,.113,.51,ivory);
+      box(.36,s*.56,1.41,.16,.095,.065,s>0?'#ff312e':'#2bd89b');
+      let last;
+      for (const [x,y,z] of [[.30,.77,.49],[1.20,.61,.56],[1.80,.30,.65],[2.07,0,.72]]) {
+        const top=[x,s*y,z+.25];
+        if (y) rod([x,s*y,z],top,.017,trim);
+        if (last) rod(last,top,.023,ivory);
+        last=top;
+      }
+    }
+  } else if (type===1) {
+    const back='#456785', flank='#739bb4', blue='#94c1cb', belly='#e5f9f3';
+    const palette=[flank,back,back,back,back,flank,blue,belly,belly,belly,belly,blue];
+    const bend=([x,y,z])=>[x,y,z+.151*Math.max(0,-x-.08)**2*sin(phase+x*1.82)];
+    let prev;
+    for (const [x,w,h,z] of [[-1.09,.074,.043,.03],[-.80,.07,.100,.02],
+       [-.51,.136,.158,.005],[-.11,.218,.232,0],[.24,.237,.257,.009],
+       [.57,.21,.23,.015],[.753,.161,.175,.008],[.86,.114,.10,-.029],
+       [.90,.081,.058,-.067],[1.112,.06,.045,-.053],[1.15,.035,.022,-.045]]) {
+      const row=section(x,0,z,w,h,12).map(bend);
+      if (!prev) cap(row,blue,true);
+      else link(prev,row,palette);
+      prev=row;
+    }
+    cap(prev,blue,false);
+    // Each fin has a cambered leading face and a thinner trailing edge.
+    function fin(edge,top,bottom,c1,c2,flip) {
+      if (flip) edge.reverse();
+      for (let i=0;i<edge.length;i++) {
+        const a=edge[i],b=edge[(i+1)%edge.length];
+        tri(top,a,b,c1); tri(bottom,b,a,c2);
+      }
+    }
+    fin([[.17,0,.209],[-.11,0,.428],[-.31,0,.51],[-.218,0,.36],[-.274,0,.154]],
+        [-.086,.060,.244],[-.086,-.060,.244],back,back,true);
+    for (const s of sides) {
+      fin([[-.875,0,.022],[-.977,s*.224,.031],[-1.284,s*.384,.084],
+          [-1.176,s*.189,.055],[-1.10,0,.015]].map(bend),
+          bend([-1.04,s*.112,.072]),bend([-1.048,s*.112,-.012]),back,blue,s<0);
+      fin([[.424,s*.15,-.068],[.182,s*.382,-.17],[-.089,s*.50,-.292],
+          [.031,s*.332,-.205],[.189,s*.16,-.115]],
+          [.205,s*.281,-.108],[.199,s*.281,-.185],flank,blue,s<0);
+      rod([.659,s*.177,-.018],[.659,s*.194,-.018],.027,'#10283c',.021,8);
+      const lip=[.903,s*.076,-.081];
+      rod([.805,s*.119,-.082],lip,.005,back,.004);
+      rod(lip,[1.118,s*.053,-.066],.004,back,.003);
+    }
+  } else if (type===2) {
+    const grain=['#b3662e','#c67939','#a85a25','#bc7133','#d68841'];
+    const oak='#e7a454', brace='#edae5f', metal='#425360';
+    box(0,0,0,.982,.982,.982,'#6f361c');
+    for (const s of sides) {
+      for (let i=0;i<5;i++) {
+        const a=(i-2)*.186, h=s*.495, l=a-.088, r=a+.088, end=s*.46;
+        q([l,h,-end],[l,h,end],[r,h,end],[r,h,-end],grain[i]);
+        q([h,l,-end],[h,r,-end],[h,r,end],[h,l,end],grain[4-i]);
+        q([l,-end,h],[r,-end,h],[r,end,h],[l,end,h],grain[i]);
+      }
+      for (const d of sides) {
+        box(.5*s,.5*d,0,.131,.131,1.13,oak);
+        box(.5*s,0,.5*d,.131,.87,.131,oak);
+        box(0,.5*s,.5*d,.87,.131,.131,oak);
+        for (const j of sides) box(s*.5,d*.5,j*.5,.149,.149,.149,metal);
+      }
+      const h=.513*s;
+      rod([-.396,h,-.396],[.396,h,.396],.052,brace);
+      rod([h,.396,-.396],[h,-.396,.396],.052,brace);
+      rod([-.396,-.396,h],[.396,.396,h],.052,brace);
+    }
+  } else if (type===3) {
+    const skin='#e39867', capCol='#ffca16', ink='#17364b', suit='#1457a2';
+    function joint([x,y,z],r) {
+      const belt=section(x,y,z,r,r,7);
+      for(let i=0;i<7;i++) {
+        const a=belt[i], b=belt[(i+1)%7];
+        tri([x-r,y,z],b,a,skin); tri([x+r,y,z],a,b,skin);
+      }
+    }
+    const roll=-.39*cos(phase-.21);
+    const body=(x,w,h,z,r)=>section(x,0,z,w,h,8,r*roll);
+    const hip=body(-.12,.147,.104,-.041,.31), waist=body(.106,.129,.091,-.05,.49);
+    const chest=body(.396,.191,.131,-.034,.88), neck=body(.549,.078,.069,-.015,1);
+    solid(hip,waist,suit); link(waist,chest,skin); link(chest,neck,skin);
+    const face=section(.629,0,.006,.094,.109);
+    link(neck,face,skin);
+    link(face,section(.746,0,.032,.081,.069),skin);
+    const band=section(.652,0,.023,.111,.112);
+    const crown=section(.746,0,.067,.084,.077);
+    const rear=section(.554,0,.048,.076,.068), front=section(.785,0,.073,.031,.032);
+    cap(rear,capCol,true); link(rear,band,capCol);
+    link(band,crown,capCol); link(crown,front,capCol); cap(front,capCol,false);
+    rod([.65,-.107,.014],[.65,.107,.014],.017,ink);
+    // Wrist path relative to the rolling shoulder. An elbow pole keeps
+    // the recovery high while the underwater pull passes beneath the chest.
+    const path=[[.571,.041,-.012],[.41,.167,-.245],[.04,.160,-.431],
+      [-.296,.131,-.334],[-.512,.08,-.117],[-.329,.277,.057],
+      [.035,.36,.136],[.382,.239,.114]];
+    for (const s of sides) {
+      rod([.645,s*.099,.019],[.709,s*.083,-.047],.017,ink);
+      rod([.694,s*.085,-.035],[.736,s*.057,-.038],.034,'#28cce8',.031,6);
+      const t=phase+(s<0?PI:0), kick=3*t;
+      const pelvis=[-.068,.083*s,-.044+.023*s*sin(roll)];
+      const knee=add(pelvis,[-.39,s*.009,-.013+.085*sin(kick)]);
+      const foot=add(knee,[-.376,s*.012,.03+.091*sin(kick-.93)]);
+      const hem=add(pelvis,mul(add(knee,mul(pelvis,-1)),.49));
+      rod(pelvis,hem,.086,suit,.074,7);
+      rod(hem,knee,.074,skin,.051,7); rod(knee,foot,.056,skin,.031,6);
+      rod(foot,add(foot,[-.173,-s*.015,-.039]),.03,skin,.039,5);
+      const shoulder=[.434,s*.174*cos(roll),-.028+s*.174*sin(roll)];
+      const k=((t/tau%1+1)%1)*8, i=Math.floor(k), f=k-i;
+      const target=path[i].map((b,j)=>{
+        const a=path[(i+7)%8][j],c=path[(i+1)%8][j],d=path[(i+2)%8][j];
+        return b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*b-a-3*c+d)));
+      });
+      target[1]*=s;
+      const u=unit(target), pole=[-.42,s*.65,1.25];
+      const v=unit(cross(cross(u,pole),u));
+      const len=Math.min(.585,hypot(...target));
+      const offset=(len*len+.316**2-.271**2)/(2*len);
+      const elbow=add(add(shoulder,mul(u,offset)),mul(v,Math.sqrt(.316**2-offset**2)));
+      const wrist=add(shoulder,mul(u,len));
+      const fingers=add(wrist,mul(unit(add(wrist,mul(elbow,-1))),.155));
+      joint(shoulder,.077); joint(elbow,.055);
+      rod(shoulder,elbow,.067,skin,.044,7);
+      rod(elbow,wrist,.048,skin,.031,7); rod(wrist,fingers,.035,skin,.026,5);
+    }
+  }
+}
+
+(function () {
+const $=id=>document.getElementById(id);
+try {
+  const kernel = new WebAssembly.Module(Uint8Array.from(atob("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"), c=>c.charCodeAt(0)));
+  const w = new WebAssembly.Instance(kernel,{env:{sinf:Math.sin,cosf:Math.cos}}).exports;
+  w.__wasm_call_ctors();
+  const canvas=$("water"), gl=canvas.getContext("webgl",{alpha:false,antialias:true,preserveDrawingBuffer:true});
+  if (!gl) throw Error("请在支持 WebGL 的浏览器中启用图形加速后打开。");
+  const {sin,cos,abs,PI,sqrt,atan2,hypot}=Math, TAU=2*PI;
+  const vecSub=(a,b)=>a.map((x,i)=>x-b[i]);
+  const cross=([x,y,z],[u,v,t])=>[y*t-z*v,z*u-x*t,x*v-y*u];
+  const unit=a=>a.map(x=>x/hypot(...a));
+  const sat=x=>Math.max(0,Math.min(x,1));
+  const controls=[...$("sources").querySelectorAll("input")];
+  const description=[
+    "切换静水可单看交互波。取消勾选会停止发波，已有波纹会自然消散。",
+    "沿航迹成对发出向外展开的波瓣。转弯后，旧尾迹仍留在原来的水面。",
+    "出水和入水分开触发。落水时的波环更强，扩散得更远。",
+    "木箱轻微漂移并上下浮动。相对水线变化越快，箱沿的波纹越强。",
+    "左右手交替在身体两侧激起短波，波纹随每次划水向外扩散。"];
+  function buttons(id,selected,choose) {
+    const buttons=[...$(id).children];
+    const mark=k=>buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===k)));
+    buttons.forEach((b,i)=>b.onclick=()=>{mark(i);choose(i)});
+    mark(selected);
+    return mark;
+  }
+  function shader(type,src) {
+    const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  const camera=`
+    uniform vec3 eye, right, up, front;
+    uniform vec2 scale;
+    vec4 project(vec3 p){
+      vec3 d=p-eye;
+      float z=dot(d,front);
+      return vec4(dot(d,right)*scale.x,dot(d,up)*scale.y,z*1.0001-.12,z);
+    }`;
+  function program(v,f) {
+    const p=gl.createProgram();
+    gl.attachShader(p,shader(gl.VERTEX_SHADER,"precision highp float;"+camera+v));
+    gl.attachShader(p,shader(gl.FRAGMENT_SHADER,"precision highp float;"+f));
+    gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+  const sea=program(`
+    attribute vec2 coord;
+    attribute float height, foam, local;
+    attribute vec3 normal;
+    varying vec3 pos, norm;
+    varying float bubbles, deltaH;
+    void main(){
+      pos=vec3(coord,height); norm=normal; bubbles=foam;deltaH=local;
+      gl_Position=project(pos);
+    }`,`
+    varying vec3 pos,norm;
+    varying float bubbles, deltaH;
+    uniform vec3 eye;
+    uniform vec4 centers[4];
+    uniform float clock, wind, difference;
+    float noise(vec2 p){
+      vec3 p3=fract(vec3(p.xyx)*.1031);
+      p3+=dot(p3,p3.yzx+33.33);
+      return fract((p3.x+p3.y)*p3.z);
+    }
+    float smoothNoise(vec2 p){
+      vec2 i=floor(p), f=fract(p);
+      f=f*f*(3.-2.*f);
+      return mix(mix(noise(i),noise(i+vec2(1,0)),f.x),
+        mix(noise(i+vec2(0,1)),noise(i+vec2(1,1)),f.x),f.y);
+    }
+    void main(){
+      vec3 view=normalize(eye-pos);
+      vec2 p=pos.xy;
+      float t=clock;
+      vec2 q=vec2(p.x*.82+p.y*.57,p.y*.82-p.x*.57);
+      float a=smoothNoise(q*vec2(2.,6.)+vec2(.43,-.67)*t);
+      float b=smoothNoise(p*vec2(7.,3.)+vec2(-.88,.16)*t);
+      float c=smoothNoise(q*vec2(13.,24.)+vec2(.15,.32)*t);
+      vec3 n=normalize(norm+vec3((vec2(a,b)-.5)*.136+(c-.5)*.055,0.)*wind);
+      vec3 light=normalize(vec3(-.32,.72,.85));
+      float fres=pow(1.-clamp(dot(n,view),0.,1.),3.);
+      vec3 refl=reflect(-view,n);
+      float level=clamp(.53+pos.z*1.06+.35*n.y+wind*.16*(a-.5),0.,1.);
+      float sun=clamp(dot(refl,light),0.,1.);
+      float diffuse=dot(n,light);
+      vec3 deep=vec3(.016,.19,.315);
+      vec3 bright=vec3(.025,.59,.65);
+      vec3 color=mix(deep,bright,level)*(.7+.46*diffuse);
+      color=mix(color,vec3(.68,.895,.98),clamp(.07+fres*1.2+max(.0,.84-refl.z)*.29,0.,1.));
+      color+=vec3(.48,.54,.51)*pow(sun,16.)*.31+vec3(1.,.98,.84)*pow(sun,220.)*.49;
+      float shadow=0.;
+      for(int i=0;i<4;i++){
+        vec4 obj=centers[i];
+        vec2 d=p-obj.xy+vec2(-.15,.23);
+        vec2 uv=vec2(dot(d,obj.zw),dot(d,vec2(-obj.w,obj.z)));
+        vec2 size=i==0?vec2(2.5,1.06):i==1?vec2(1.3,.54):i==2?vec2(.99,.84):vec2(1.16,.5);
+        float k=dot(uv/size,uv/size);
+        shadow+=max(0.,1.-k)*.46;
+      }
+      color*=1.-min(.56,shadow);
+      float foam=clamp(bubbles*(.65+.6*a+.45*b+.45*c),0.,1.);
+      foam=clamp(foam+smoothstep(.42,.62,foam+.34*(c-.5))*.24,0.,1.);
+      color=mix(color,vec3(.90,1.,.988),foam);
+      if(difference>.5){
+        vec3 ramp=deltaH>0.?vec3(1.,.64,.19):vec3(.12,.94,1.);
+        color=mix(vec3(.027,.155,.235)*(1.-shadow)+.05*color,ramp,sqrt(clamp(abs(deltaH)*13.,0.,1.)));
+      }
+      gl_FragColor=vec4(color,1.);
+    }`);
+  const solid=program(`
+    attribute vec3 pos,normal,albedo;
+    varying vec3 col;
+    void main(){
+      float key=dot(normal,normalize(vec3(-.45,-.38,1.)));
+      float sky=.5+.5*normal.z;
+      col=albedo*(.58+.28*sky+.27*max(key,0.))+vec3(.01,.044,.055)*(1.-sky);
+      gl_Position=project(pos);
+    }`,`varying vec3 col;void main(){gl_FragColor=vec4(col,1.);}`);
+  const makeBuffer=()=>gl.createBuffer();
+  const coords=makeBuffer(),surface=makeBuffer(),indices=makeBuffer(),objects=makeBuffer(),localHeight=makeBuffer();
+  function upload(buf,data,usage=gl.STATIC_DRAW,target=gl.ARRAY_BUFFER) {
+    gl.bindBuffer(target,buf); gl.bufferData(target,data,usage);
+  }
+  function attr(prg,key,buf,n,stride,offset) {
+    const a=gl.getAttribLocation(prg,key);
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(a);
+    gl.vertexAttribPointer(a,n,gl.FLOAT,false,stride*4,offset*4);
+  }
+  let n,dt,mesh,indexCount,clock=0,tier=1,paused=false,view=0;
+  let zoom=1,yaw=-.12,pitch=.96,drag=null,dist=20,fx=0,fy=0,fz=0;
+  const actors=[{},{},{},{}];
+  const shadow=new Float32Array(16);
+  const cache=[null,null,null,null];
+  const batch=new Float32Array(90000);
+  function geometry(k,phase) {
+    if(cache[k])return cache[k];
+    const arr=[];
+    tideModel(k,phase,(a,b,c,hex)=>{
+      const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+      const N=unit(cross(vecSub(b,a),vecSub(c,a)));
+      for(const P of [a,b,c]) arr.push(...P,...N,...rgb);
+    });
+    if(k===0||k===2)cache[k]=arr;
+    return arr;
+  }
+  function addModel(k,A) {
+    const local=geometry(k,A.phase), cy=cos(A.yaw),sy=sin(A.yaw),cp=cos(A.pitch),sp=sin(A.pitch);
+    const cr=cos(A.roll),sr=sin(A.roll);
+    const vx=[cy*cp,sy*cp,sp], vy=[-sy*cr-cy*sp*sr,cy*cr-sy*sp*sr,cp*sr], vz=cross(vx,vy);
+    for(let i=0;i<local.length;i+=9) {
+      for(let j=0;j<3;j++){
+        batch[ptr+j]=A.xyz[j]+local[i]*vx[j]+local[i+1]*vy[j]+local[i+2]*vz[j];
+        batch[ptr+3+j]=local[i+3]*vx[j]+local[i+4]*vy[j]+local[i+5]*vz[j];
+        batch[ptr+6+j]=local[i+6+j];
+      }
+      ptr+=9;
+    }
+    shadow.set([A.x,A.y,cy,sy],k*4);
+  }
+  let ptr=0;
+  function parameters(){
+    $("ampValue").textContent=$("amp").value+" cm";
+    $("lengthValue").textContent=Number($("length").value).toFixed(1)+" m";
+    $("angleValue").textContent=$("angle").value+"°";
+  }
+  function move(h) {
+    clock+=h;
+    const t=clock;
+    w.tickSea(h,+$("amp").value/16,+$("length").value/12,+$("angle").value-17,1);
+    function place(i,x,y,z,dx,dy,phase,gain) {
+      Object.assign(actors[i],{x,y,z,yaw:atan2(dy,dx),phase});
+      w.source(i,x,y,z,h,controls[i].checked?gain:-1);
+    }
+    const k=t*1.04;
+    place(0,-3.1+3.86*sin(k),1.28+2.56*cos(k),.01,3.86*cos(k),-2.56*sin(k),0,1.18);
+    const a=TAU*t/4.75, leap=cos(a);
+    const z=Math.max(-1.02,1.45-2.74*(1-leap));
+    place(1,4.15+3.18*sin(a),1.38+.52*sin(a),z,cos(a)*3.18,cos(a)*.52,8*t,1.42);
+    const bx=-4.38+.25*sin(1.25*t),by=-3.06+.28*cos(t);
+    place(2,bx,by,.12*sin(3.4*t)-.09*sin(2.1*t),1,.35+.24*sin(t),0,1.35);
+    const j=t*.425;
+    place(3,2.94+3.13*sin(j),-3.38+.94*cos(j),.02,3.13*cos(j),-.94*sin(j),t*TAU/1.0,1.13);
+    w.renderSea();
+    for(let i=0;i<4;i++){
+      const A=actors[i], {x,y}=A, dx=cos(A.yaw),dy=sin(A.yaw);
+      const height=(u,v)=>w.heightAt(x+u*dx-v*dy,y+u*dy+v*dx);
+      const d=i===0?1.4:i===2?.48:.59;
+      let tilt=atan2(height(d,0)-height(-d,0),2*d);
+      A.roll=.78*atan2(height(0,d*.55)-height(0,-d*.55),1.1*d);
+      let base=(height(d,0)+height(-d,0)+2*height(0,0))*.25;
+      if(i===0){A.roll-=.08;tilt+=.035}
+      if(i===1){tilt=atan2(-2.74*sin(a),Math.max(.35,3.18*abs(cos(a))));base=w.baseAt(x,y);A.roll=0}
+      if(i===2){A.roll+=.105*sin(3*t);tilt+=.08*cos(t*2.7);base=w.baseAt(x,y)}
+      A.pitch=tilt;
+      A.xyz=[x,y,base+A.z];
+    }
+    upload(surface,mesh,gl.DYNAMIC_DRAW);
+    if($("delta").checked) upload(localHeight,new Float32Array(w.memory.buffer,w.residual(),n*n),gl.DYNAMIC_DRAW);
+    ptr=0;actors.forEach((a,k)=>addModel(k,a));
+    upload(objects,batch.subarray(0,ptr),gl.DYNAMIC_DRAW);
+    $("slots").textContent=w.metric(2)+" / "+w.metric(3);
+    $("cost").textContent=w.metric(4).toLocaleString()+" / "+w.metric(5).toLocaleString();
+    $("fill").style.width=(100*w.metric(4)/w.metric(5))+"%";
+  }
+  function setup(level) {
+    tier=level; w.resetSea(level); n=w.metric(0);dt=1/w.metric(1);
+    mesh=new Float32Array(w.memory.buffer,w.vertices(),n*n*5);
+    const axis=new Float32Array(w.memory.buffer,w.coordinates(),n);
+    const xy=[],idx=[];
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+      xy.push(axis[x],axis[y]);
+      const i=y*n+x;
+      if(x<n-1&&y<n-1)idx.push(i,i+1,i+n,i+1,i+n+1,i+n);
+    }
+    upload(coords,new Float32Array(xy));
+    upload(localHeight,new Float32Array(n*n));
+    indexCount=idx.length; upload(indices,new Uint16Array(idx),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER);
+    $("grid").textContent=n+" × "+n+"  ·  "+w.metric(1)+" Hz";
+    const start=clock;
+    clock-=Math.round(3/dt)*dt;
+    for(let i=0;i<Math.round(3/dt);i++)move(dt);
+    clock=start;
+  }
+  function draw(elapsed) {
+    const dpr=Math.min(2,window.devicePixelRatio||1);
+    const W=Math.round(canvas.clientWidth*dpr),H=Math.round(canvas.clientHeight*dpr);
+    if(W!==canvas.width||H!==canvas.height){canvas.width=W;canvas.height=H}
+    const aspect=W/H, factor=1-Math.exp(-elapsed*7), focus=view?actors[view-1]:null;
+    fx+=((focus?focus.x:0)-fx)*factor;fy+=((focus?focus.y:0)-fy)*factor;
+    fz+=((focus?Math.max(0,focus.xyz[2])*.48:0)-fz)*factor;
+    dist+=(([16.9,8.8,7.2,5.25,4.55][view]*Math.max(1,1.37/aspect)*zoom)-dist)*factor;
+    const right=[cos(yaw),sin(yaw),0],front=[-sin(yaw)*cos(pitch),cos(yaw)*cos(pitch),-sin(pitch)],up=cross(right,front);
+    const eye=[fx,fy,fz].map((v,i)=>v-front[i]*dist);
+    function bind(p){
+      gl.useProgram(p);
+      for(const [name,v] of Object.entries({eye,right,front,up}))gl.uniform3fv(gl.getUniformLocation(p,name),v);
+      gl.uniform2f(gl.getUniformLocation(p,"scale"),2.48/aspect,2.48);
+    }
+    gl.viewport(0,0,W,H);gl.clearColor(.27,.59,.69,1);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+    bind(sea);
+    gl.uniform1f(gl.getUniformLocation(sea,"clock"),clock);
+    gl.uniform1f(gl.getUniformLocation(sea,"wind"),sat($("amp").value/12));
+    gl.uniform1f(gl.getUniformLocation(sea,"difference"),$("delta").checked?1:0);
+    gl.uniform4fv(gl.getUniformLocation(sea,"centers[0]"),shadow);
+    attr(sea,"coord",coords,2,2,0);attr(sea,"height",surface,1,5,0);
+    attr(sea,"local",localHeight,1,1,0);
+    attr(sea,"normal",surface,3,5,1);attr(sea,"foam",surface,1,5,4);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices);gl.drawElements(gl.TRIANGLES,indexCount,gl.UNSIGNED_SHORT,0);
+    bind(solid);
+    attr(solid,"pos",objects,3,9,0);attr(solid,"normal",objects,3,9,3);attr(solid,"albedo",objects,3,9,6);
+    gl.drawArrays(gl.TRIANGLES,0,ptr/9);
+  }
+  const presets=[[0,12,17],[12,12,17],[40,21,-26],[54,9,68]];
+  const preset=buttons("presets",1,i=>{
+    ["amp","length","angle"].forEach((key,k)=>$(key).value=presets[i][k]);
+    parameters();if(paused)move(0);
+  });
+  for(const id of ["amp","length","angle"])$(id).oninput=()=>{preset(-1);parameters();if(paused)move(0)};
+  buttons("tiers",1,setup);
+  const updateText=()=>{$("text").textContent=$("delta").checked?"相对基础浪，橙色表示水面抬升，青色表示下陷。色彩在高度差达到 7.7 cm 时饱和。":description[view]};
+  $("delta").onchange=()=>{
+    updateText();
+    if($("delta").checked)upload(localHeight,new Float32Array(w.memory.buffer,w.residual(),n*n),gl.DYNAMIC_DRAW);
+  };
+  buttons("views",0,i=>{view=i;zoom=1;updateText()});
+  $("text").textContent=description[0];
+  $("pause").onclick=()=>{paused=!paused;$("pause").textContent=paused?"▷　继续":"Ⅱ　暂停"};
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+  canvas.onpointermove=e=>{
+    if(!drag)return;
+    yaw-=(e.clientX-drag[0])*.006;pitch=Math.max(.46,Math.min(1.53,pitch+(e.clientY-drag[1])*.005));
+    drag=[e.clientX,e.clientY];
+  };
+  canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+  canvas.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.min(1.8,Math.max(.55,zoom*Math.exp(.001*e.deltaY)))},{passive:false});
+  parameters();setup(tier);draw(2);
+  let last=performance.now(), debt=0;
+  function frame(now) {
+    const elapsed=Math.max(0,Math.min(.1,(now-last)*.001));last=now;
+    if(!paused){debt+=elapsed;while(debt>=dt){debt-=dt;move(dt)}}
+    draw(elapsed);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+} catch(e) {
+  $("error").hidden=false;$("error").textContent="演示初始化失败。"+e.message;
+  console.error(e);
+}
+})();
+
+</script>
+</body>
+</html>
