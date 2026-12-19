@@ -1,0 +1,25 @@
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : engineversion="5.9.0-61469031+++UE5+Release-5.9"
+LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|Intel(R) Core(TM) Ultra 9 275HX"
+LogCsvProfiler: Display: Metadata set : rhiname="D3D11_ES31"
+LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_ES3_1"
+LogCsvProfiler: Display: Metadata set : gpu="NVIDIA GeForce RTX 5080 Laptop GPU"
+LogTemp: Display: TIDELITE_START warmup=3.00 duration=12.00 platform=WindowsEditor
+LogTemp: Display: TIDELITE_STAGE baseline side=81 mask=0
+t.MaxFPS = "30"
+LogTemp: Display: TIDELITE_CSV Tide_baseline_60BD57BD421BDC43E0615EB30C0DC462.csv
+LogTemp: Display: TIDELITE_RESULT {"label":"baseline","seconds":12.001029,"game_seconds":12.001012,"frames":360,"fps":29.997,"frame_p50_ms":33.3376,"frame_p95_ms":33.5771,"frame_p99_ms":33.8375,"frame_max_ms":34.1357,"updates":0,"update_hz":0.000,"update_p50_us":null,"update_p95_us":null,"target_hz":20.000,"side":81,"visit_limit":2400,"peak_visits":0,"skipped":0,"drawn":[0,0,0,0],"hit_updates":[0,0,0,0],"all4_updates":0}
+LogTemp: Display: TIDELITE_STAGE ambient side=81 mask=0
+LogTemp: Display: TIDELITE_CSV Tide_ambient_377A89FD49DE2B5FD733D3A4FC8D7A30.csv
+LogTemp: Display: TIDELITE_RESULT {"label":"ambient","seconds":12.033107,"game_seconds":12.033503,"frames":361,"fps":30.001,"frame_p50_ms":33.3496,"frame_p95_ms":33.8243,"frame_p99_ms":33.8719,"frame_max_ms":33.9556,"updates":241,"update_hz":20.028,"update_p50_us":411.399,"update_p95_us":472.803,"target_hz":20.000,"side":81,"visit_limit":2400,"peak_visits":0,"skipped":0,"drawn":[0,0,0,0],"hit_updates":[0,0,0,0],"all4_updates":0}
+LogTemp: Display: TIDELITE_STAGE economy side=81 mask=15
+LogTemp: Display: TIDELITE_CSV Tide_economy_24B3B1C24C2E6E2FE73951BCF9D46FF6.csv
+LogTemp: Display: TIDELITE_RESULT {"label":"economy","seconds":12.003752,"game_seconds":12.003395,"frames":360,"fps":29.991,"frame_p50_ms":33.3290,"frame_p95_ms":34.0208,"frame_p99_ms":34.5280,"frame_max_ms":35.5943,"updates":240,"update_hz":19.994,"update_p50_us":515.100,"update_p95_us":606.403,"target_hz":20.000,"side":81,"visit_limit":2400,"peak_visits":2400,"skipped":360,"drawn":[2094,193,744,443],"hit_updates":[240,193,240,240],"all4_updates":193}
+LogTemp: Display: TIDELITE_STAGE balanced side=113 mask=15
+LogTemp: Display: TIDELITE_CSV Tide_balanced_F2E727CF42DA94998E38D4BDEAE1E356.csv
+LogTemp: Display: TIDELITE_RESULT {"label":"balanced","seconds":12.000160,"game_seconds":12.000339,"frames":360,"fps":30.000,"frame_p50_ms":33.3429,"frame_p95_ms":34.2810,"frame_p99_ms":34.3574,"frame_max_ms":34.4395,"updates":300,"update_hz":25.000,"update_p50_us":866.499,"update_p95_us":978.298,"target_hz":25.000,"side":113,"visit_limit":6200,"peak_visits":6196,"skipped":185,"drawn":[3589,242,1383,691],"hit_updates":[300,242,300,300],"all4_updates":242}
+LogTemp: Display: TIDELITE_STAGE detail side=145 mask=15
+LogTemp: Display: TIDELITE_CSV Tide_detail_1B029C424D6B1DB05EE99C9A230E0D84.csv
+LogTemp: Display: TIDELITE_RESULT {"label":"detail","seconds":12.032604,"game_seconds":12.033556,"frames":361,"fps":30.002,"frame_p50_ms":33.3303,"frame_p95_ms":33.5931,"frame_p99_ms":33.7696,"frame_max_ms":33.8640,"updates":361,"update_hz":30.002,"update_p50_us":1121.800,"update_p95_us":1533.501,"target_hz":30.000,"side":145,"visit_limit":14500,"peak_visits":12681,"skipped":0,"drawn":[4490,290,1697,841],"hit_updates":[361,290,361,361],"all4_updates":290}
+LogTemp: Display: TIDELITE_DONE
