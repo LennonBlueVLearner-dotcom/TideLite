@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>TideLite · 海面交互实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#12383e;--deep:#095d62;--muted:#58757b;--line:#d8e4e2}
+body{margin:0;background:#f8faf7;color:var(--ink);font:14px/1.5 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(298px,27vw,368px);min-height:100dvh}
+#stage{position:sticky;top:0;height:100dvh;overflow:hidden;background:#125d76;isolation:isolate;color:white}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#stage:after{content:"";position:absolute;inset:0;background:linear-gradient(#02344966,transparent 21%,transparent 80%,#002c3f66);pointer-events:none}
+header,.hud,#hint,#error{position:absolute;z-index:1}
+header{top:28px;left:30px;display:flex;align-items:center;gap:13px;pointer-events:none}
+header svg{width:44px;height:44px}
+header b{display:block;font-size:23px;line-height:1.24;letter-spacing:.5px;font-weight:600}
+header small{font-size:10px;letter-spacing:2.4px;opacity:.86}
+button,select,input{font:inherit;cursor:pointer;accent-color:var(--deep)}
+button{color:inherit;border:0;padding:0;background:transparent;transition:background .16s,color .16s}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e5a632;outline-offset:2px}
+#pause{position:absolute;z-index:2;top:30px;right:28px;border:1px solid #ffffff5a;background:#082f3d66;backdrop-filter:blur(12px);border-radius:100px;padding:9px 18px;display:flex;gap:9px;align-items:center}
+.hud{bottom:26px;left:4%;width:92%;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+#views{display:flex;background:#073a48ba;box-shadow:0 6px 30px #023a5030;backdrop-filter:blur(16px);padding:5px;border-radius:14px;gap:3px}
+#views button{border-radius:10px;padding:10px clamp(12px,1.7vw,24px);white-space:nowrap}
+#views button:hover,#pause:hover{background:#1b6276}
+#views button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+#hint{bottom:95px;width:100%;text-align:center;font-size:12px;pointer-events:none;text-shadow:0 1px 5px #043049}
+#error{left:7%;top:35%;width:86%;color:#193f4e;background:white;padding:18px;border-radius:12px}
+aside{padding:clamp(24px,2.4vw,36px);display:flex;flex-direction:column;justify-content:center}
+h1{font-size:23px;margin:5px 0 8px;font-weight:650;letter-spacing:.5px}
+.eyebrow{font-size:10px;color:#247673;font-weight:700;letter-spacing:2.1px}
+p{margin:0;color:var(--muted);font-size:13px}
+section{padding:19px 0;border-bottom:1px solid var(--line)}
+h2{font-size:14px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;font-weight:650}
+.choices{display:flex;border-radius:10px;background:#e6edeb;padding:4px;gap:4px}
+.choices button{flex:1;font-size:13px;font-weight:500;border-radius:7px;padding:8px 0;white-space:nowrap;color:var(--muted)}
+.choices button[aria-pressed=true]{background:var(--deep);color:white}
+.row{display:flex;justify-content:space-between;align-items:center}
+.slider{margin-top:14px;font-size:13px;display:block}
+output{color:var(--deep);font-weight:600}
+input[type=range]{margin:5px 0 0;height:14px;width:100%}
+#sources{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}
+#sources label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:13px;white-space:nowrap}
+#sources input{height:16px;width:16px;margin:0}
+#difference{font-size:12px;display:flex;gap:6px;align-items:center;font-weight:400;cursor:pointer}
+#difference input{margin:0;width:15px;height:15px}
+#text{font-size:12px;min-height:38px;margin-top:13px}
+#numbers{padding-top:15px;font-size:12px;line-height:2;color:var(--muted)}
+#numbers b{color:var(--ink);font-weight:600}
+#budget{height:5px;margin:6px 0;background:#e1e9e7;border-radius:6px;overflow:hidden}
+#fill{height:100%;background:#269488;transition:width .15s}
+.last{padding:14px 0 0;font-size:11px;line-height:1.6;letter-spacing:.1px}
+@media(max-height:760px) and (min-width:771px){aside{padding:18px 23px}section{padding:12px 0}h1{font-size:21px}.slider{margin-top:9px}#numbers,.last{padding-top:8px}#text{margin-top:9px}}
+@media(max-width:770px){main{display:block}#stage{height:55dvh;min-height:335px;position:relative}aside{padding:23px}header{left:15px;top:15px;gap:8px}header b{font-size:17px}header small{font-size:9px}header svg{width:34px}#pause{top:16px;right:14px;padding:8px 12px;font-size:12px}.hud{bottom:12px;width:100%;left:0}#hint{bottom:70px;font-size:11px}#views button{font-size:12px;padding:10px clamp(8px,3vw,19px)}#sources{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}#sources label{min-height:34px}#text{min-height:0}.choices button{padding:11px 0}input[type=range]{height:24px}}
+</style>
+</head>
+<body>
+<main>
+<div id="stage">
+<canvas id="water" aria-label="可旋转的三维海面与四种行为扰动"></canvas>
+<header><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 20Q11 14 18 18T33 18T45 18M5 28Q11 22 18 26T33 26T45 26M5 36Q11 30 18 34T33 34T45 34"/><circle cx="34" cy="8.5" r="3" fill="currentColor" stroke="none"/></svg><div><b>TideLite</b><small>OCEAN LAB　/　01</small></div></header>
+<button id="pause">Ⅱ　暂停</button>
+<div id="hint">拖动旋转 · 滚轮缩放 · 选择下方视角跟随</div>
+<div class="hud"><div id="views" role="group" aria-label="跟随视角">
+<button aria-pressed="true">全景</button><button>快艇</button><button>海豚</button><button>木箱</button><button>泳者</button>
+</div></div>
+<div id="error" hidden role="alert"></div>
+</div>
+<aside>
+<div class="eyebrow">WAVE STUDY　·　UE 5</div>
+<h1>海面交互实验</h1>
+<p>调节海况，再跟随物体观察局部波纹。</p>
+<section>
+<h2>基础海况</h2>
+<div class="choices" id="presets" role="group" aria-label="基础海况"><button>静水</button><button>微浪</button><button>涌浪</button><button>风浪</button></div>
+<label class="slider"><span class="row">主浪振幅 <output id="ampValue"></output></span><input type="range" id="amp" min="0" max="90" value="12"></label>
+<label class="slider"><span class="row">主浪波长 <output id="lengthValue"></output></span><input type="range" id="length" min="4" max="32" step=".5" value="12"></label>
+<label class="slider"><span class="row">传播方向 <output id="angleValue"></output></span><input type="range" id="angle" min="-180" max="180" value="17"></label>
+</section>
+<section>
+<h2>水面反馈<label id="difference"><input id="delta" type="checkbox">突出高度差</label></h2>
+<div id="sources">
+<label><input type="checkbox" checked>快艇尾浪</label>
+<label><input type="checkbox" checked>海豚出入水</label>
+<label><input type="checkbox" checked>木箱浮动</label>
+<label><input type="checkbox" checked>左右划水</label>
+</div>
+<p id="text" aria-live="polite"></p>
+</section>
+<section>
+<h2>计算预算</h2>
+<div class="choices" id="tiers" role="group" aria-label="计算预算"><button>省电</button><button>均衡</button><button>精细</button></div>
+<div id="numbers">
+<div class="row">网格与更新频率 <b id="grid"></b></div>
+<div class="row">事件池占用 <b id="slots"></b></div>
+<div class="row">本次局部顶点访问 <b id="cost"></b></div>
+<div id="budget"><div id="fill"></div></div>
+</div>
+</section>
+<p class="last">使用插件同源 C++ 水面核心和演示专用渲染。计数只涵盖模拟，不能代表手机帧率。</p>
+</aside>
+</main>
+<script>
+"use strict";
+/* models.js */
+/* preview.js */
+</script>
+</body>
+</html>
