@@ -1,0 +1,61 @@
+{
+  "ndk": [
+    "Pkg.Desc = Android NDK",
+    "Pkg.Revision = 27.2.12479018",
+    "Pkg.BaseRevision = 27.2.12479018",
+    "Pkg.ReleaseName = r27c"
+  ],
+  "compiler": "Android (12470979, based on r522817c) clang version 18.0.3 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)",
+  "flags": [
+    "--target=aarch64-linux-android28",
+    "-std=c++17",
+    "-O3",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-static-libstdc++",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wl,-z,max-page-size=16384",
+    "-Wl,-z,common-page-size=16384",
+    "-ITideLite/Source/TideLite/Public"
+  ],
+  "elf": {
+    "Verify": {
+      "needed": [
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "load_align": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "api": 28,
+      "arch": "AArch64",
+      "pie": true,
+      "bytes": 568184,
+      "sha256": "dc5d376f81cb27bd1814869fe362f28378dbcf779501b5a89b1b9d0cade533be"
+    },
+    "Competition": {
+      "needed": [
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "load_align": [
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "api": 28,
+      "arch": "AArch64",
+      "pie": true,
+      "bytes": 25096,
+      "sha256": "6fe8ab49873c1fcf6581c1f7ea65b21c28b333c7691c721c0685d08b7d5664b8"
+    }
+  }
+}

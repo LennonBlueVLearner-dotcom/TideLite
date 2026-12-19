@@ -1,0 +1,31 @@
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : engineversion="5.9.0-61469031+++UE5+Release-5.9"
+LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|Intel(R) Core(TM) Ultra 9 275HX"
+LogCsvProfiler: Display: Metadata set : rhiname="D3D11_ES31"
+LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_ES3_1"
+LogCsvProfiler: Display: Metadata set : gpu="NVIDIA GeForce RTX 5080 Laptop GPU"
+LogTemp: Display: TIDELITE_STAGE overview side=81 mask=15
+LogTemp: Display: TIDELITE_PROBE overview frames=0 signal=0 wrong=0 crest_cm=0.000 trough_cm=0.000 foam=0.000 left=0 right=0 exit=0 entry=0 shots=1
+LogTemp: Display: TIDELITE_STAGE boat side=81 mask=1
+LogTemp: Display: TIDELITE_PROBE boat frames=100 signal=94 wrong=0 crest_cm=13.471 trough_cm=-4.780 foam=0.949 left=1 right=1 exit=0 entry=0 shots=1
+LogTemp: Display: TIDELITE_STAGE dolphin side=81 mask=2
+LogTemp: Display: TIDELITE_CONTACT dolphin action=exit time=0.0822 samples=4 crest_cm=0.000 trough_cm=-12.131 signal=1
+LogTemp: Display: TIDELITE_CONTACT dolphin action=entry time=1.7156 samples=4 crest_cm=24.138 trough_cm=0.000 signal=1
+LogTemp: Display: TIDELITE_CONTACT dolphin action=exit time=4.8491 samples=4 crest_cm=0.000 trough_cm=-11.184 signal=1
+LogTemp: Display: TIDELITE_PROBE dolphin frames=100 signal=77 wrong=0 crest_cm=24.138 trough_cm=-12.131 foam=1.000 left=0 right=0 exit=1 entry=1 shots=3
+LogTemp: Display: TIDELITE_STAGE crate side=81 mask=4
+LogTemp: Display: TIDELITE_PROBE crate frames=100 signal=99 wrong=0 crest_cm=8.458 trough_cm=-9.072 foam=0.145 left=0 right=0 exit=0 entry=0 shots=1
+LogTemp: Display: TIDELITE_STAGE swimmer side=81 mask=8
+LogTemp: Display: TIDELITE_CONTACT swimmer time=0.0999 hand=right strokes=1 alternations=0 samples=2 crest_cm=7.655 signal=1
+LogTemp: Display: TIDELITE_CONTACT swimmer time=0.6000 hand=left strokes=2 alternations=1 samples=1 crest_cm=8.522 signal=1
+LogTemp: Display: TIDELITE_CONTACT swimmer time=1.0491 hand=right strokes=3 alternations=2 samples=2 crest_cm=9.258 signal=1
+LogTemp: Display: TIDELITE_CONTACT swimmer time=1.4993 hand=left strokes=4 alternations=3 samples=2 crest_cm=8.459 signal=1
+LogTemp: Display: TIDELITE_CONTACT swimmer time=1.9492 hand=right strokes=5 alternations=4 samples=2 crest_cm=9.297 signal=1
+LogTemp: Display: TIDELITE_CONTACT swimmer time=2.4493 hand=left strokes=6 alternations=5 samples=1 crest_cm=8.876 signal=1
+LogTemp: Display: TIDELITE_CONTACT swimmer time=2.9494 hand=right strokes=7 alternations=6 samples=4 crest_cm=6.612 signal=1
+LogTemp: Display: TIDELITE_CONTACT swimmer time=3.4993 hand=left strokes=8 alternations=7 samples=2 crest_cm=8.045 signal=1
+LogTemp: Display: TIDELITE_CONTACT swimmer time=4.0492 hand=right strokes=9 alternations=8 samples=2 crest_cm=4.977 signal=1
+LogTemp: Display: TIDELITE_CONTACT swimmer time=4.6492 hand=left strokes=10 alternations=9 samples=1 crest_cm=4.829 signal=1
+LogTemp: Display: TIDELITE_PROBE swimmer frames=100 signal=99 wrong=0 crest_cm=10.392 trough_cm=-4.509 foam=0.953 left=1 right=1 exit=0 entry=0 shots=1
+LogTemp: Display: TIDELITE_PROBE_DONE

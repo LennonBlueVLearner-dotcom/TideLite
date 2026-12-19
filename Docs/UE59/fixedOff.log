@@ -1,0 +1,19 @@
+LogCsvProfiler: Display: Metadata set : platform="Windows"
+LogCsvProfiler: Display: Metadata set : config="Development"
+LogCsvProfiler: Display: Metadata set : engineversion="5.9.0-61469031+++UE5+Release-5.9"
+LogCsvProfiler: Display: Metadata set : cpu="GenuineIntel|Intel(R) Core(TM) Ultra 9 275HX"
+LogCsvProfiler: Display: Metadata set : rhiname="D3D11_ES31"
+LogCsvProfiler: Display: Metadata set : shaderplatform="PCD3D_ES3_1"
+LogCsvProfiler: Display: Metadata set : gpu="NVIDIA GeForce RTX 5080 Laptop GPU"
+LogTemp: Display: TIDELITE_CAPTURE mute=1 fixed=0 dt=0.01666667
+LogTemp: Display: TIDELITE_STAGE overview side=81 mask=15
+LogTemp: Display: TIDELITE_PROBE overview frames=0 signal=0 wrong=0 crest_cm=0.000 trough_cm=0.000 foam=0.000 left=0 right=0 exit=0 entry=0 shots=1
+LogTemp: Display: TIDELITE_STAGE boat side=81 mask=1
+LogTemp: Display: TIDELITE_PROBE boat frames=100 signal=0 wrong=0 crest_cm=0.000 trough_cm=0.000 foam=0.000 left=0 right=0 exit=0 entry=0 shots=1
+LogTemp: Display: TIDELITE_STAGE dolphin side=81 mask=2
+LogTemp: Display: TIDELITE_PROBE dolphin frames=100 signal=0 wrong=0 crest_cm=0.000 trough_cm=0.000 foam=0.000 left=0 right=0 exit=0 entry=0 shots=3
+LogTemp: Display: TIDELITE_STAGE crate side=81 mask=4
+LogTemp: Display: TIDELITE_PROBE crate frames=100 signal=0 wrong=0 crest_cm=0.000 trough_cm=0.000 foam=0.000 left=0 right=0 exit=0 entry=0 shots=1
+LogTemp: Display: TIDELITE_STAGE swimmer side=81 mask=8
+LogTemp: Display: TIDELITE_PROBE swimmer frames=100 signal=0 wrong=0 crest_cm=0.000 trough_cm=0.000 foam=0.000 left=0 right=0 exit=0 entry=0 shots=1
+LogTemp: Display: TIDELITE_PROBE_DONE

@@ -1,0 +1,12 @@
+{
+  "source": "adb",
+  "errors": [
+    "未检测到目标设备。请连接手机并开启 USB 调试。",
+    "缺少完整的 START / DONE 标记。",
+    "阶段缺失、重复或顺序异常。"
+  ],
+  "results": [],
+  "package": "org.tidelite.probe",
+  "run": "",
+  "complete": false
+}

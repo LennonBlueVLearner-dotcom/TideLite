@@ -1,0 +1,8 @@
+ubt.log   Result: Succeeded
+mat2.log   LogPython: TideLite editor RHI for /Game/TideLite/M_TideLite, VS instructions=139, PS instructions=108, VS texture samples=0, PS texture samples=3
+mat2.log   LogPython: TideLite editor RHI for /Game/TideLite/M_TideLiteProps, VS instructions=139, PS instructions=72, VS texture samples=0, PS texture samples=3
+mat2.log   LogInit: Display: Success - 0 error(s), 1 warning(s)
+mat4.log   LogPython: TideLite editor RHI for /Game/TideLite/M_TideLiteSurf, VS instructions=143, PS instructions=119, VS texture samples=3, PS texture samples=1
+mat4.log   LogInit: Display: Success - 0 error(s), 3 warning(s)
+android-final.log   Missing files required to build Android targets. Enable Android as an optional download component in the Epic Games Launcher.
+android-final.log   Result: Failed (OtherCompilationError)

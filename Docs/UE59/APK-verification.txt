@@ -1,0 +1,45 @@
+ELF64 AArch64, LOAD alignment >= 16384, JNI declarations: 4
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=TideLite Probe Local Test
+Signer #1 certificate SHA-256 digest: e1b14f0ee9841e3bb7c22c9fe1fa24bb368d98c89a9bbc57aabbfd0b1bed9984
+Signer #1 certificate SHA-1 digest: 4e9b97d1f7d3115b32edd1f75bd06f769b434ccd
+Signer #1 certificate MD5 digest: 150b2c27f7b20c3e869034ff5e7431e7
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 3dd8152cc6016f96dfbabd204c99e092d9359241b79121c4a385a3c956459d74
+Signer #1 public key SHA-1 digest: d2ee26d4381eda0e4b67fdc73a655c9182cf6d1e
+Signer #1 public key MD5 digest: e56d54e4d116e6f2e1db001c19155a4c
+Verifying alignment of Build\Probe\work-6irwhkbd\TideLite-Probe.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+    1000 resources.arsc (OK)
+    1088 classes.dex (OK)
+   32768 lib/arm64-v8a/libtideprobe.so (OK)
+   90575 META-INF/PROBE.SF (OK - compressed)
+   90982 META-INF/PROBE.RSA (OK - compressed)
+   92080 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+package: name='org.tidelite.probe' versionCode='1' versionName='0.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'28'
+targetSdkVersion:'36'
+application: label='TideLite Probe' icon=''
+launchable-activity: name='org.tidelite.probe.MainActivity'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.landscape'
+  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales:
+densities:
+native-code: 'arm64-v8a'
+SHA256 8582357c9d1462a657b6d96937c39eb90c0cb5089ccc13fd9b70fde86dcc64ac  TideLite-Probe.apk
