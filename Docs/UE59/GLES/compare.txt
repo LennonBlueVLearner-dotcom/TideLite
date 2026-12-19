@@ -1,0 +1,6 @@
+b'ANGLE (Intel, Intel(R) Graphics (0x00007D67) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.8860)' b'OpenGL ES 3.0 (ANGLE 2.1.27290 git hash: 534e0d1c1d0f)'
+boat 12380 / 82944 minmax mm -28 83
+exit 4436 / 82944 minmax mm -73 28
+entry 3833 / 82944 minmax mm -82 196
+crate 12818 / 82944 minmax mm -61 15
+swimmer 20202 / 82944 minmax mm -23 65
