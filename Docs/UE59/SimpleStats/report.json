@@ -1,0 +1,173 @@
+{
+  "source": "offline",
+  "errors": [],
+  "results": [
+    {
+      "label": "baseline",
+      "seconds": 12.004531,
+      "game_seconds": 12.004394,
+      "frames": 360,
+      "fps": 29.989,
+      "frame_p50_ms": 33.3312,
+      "frame_p95_ms": 33.4923,
+      "frame_p99_ms": 33.9192,
+      "frame_max_ms": 37.1235,
+      "updates": 0,
+      "update_hz": 0.0,
+      "update_p50_us": null,
+      "update_p95_us": null,
+      "target_hz": 20.0,
+      "side": 81,
+      "visit_limit": 2400,
+      "peak_visits": 0,
+      "skipped": 0,
+      "drawn": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_updates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "all4_updates": 0
+    },
+    {
+      "label": "ambient",
+      "seconds": 12.000083,
+      "game_seconds": 12.000437,
+      "frames": 360,
+      "fps": 30.0,
+      "frame_p50_ms": 33.3096,
+      "frame_p95_ms": 33.9483,
+      "frame_p99_ms": 34.1127,
+      "frame_max_ms": 34.2416,
+      "updates": 240,
+      "update_hz": 20.0,
+      "update_p50_us": 494.1,
+      "update_p95_us": 600.8,
+      "target_hz": 20.0,
+      "side": 81,
+      "visit_limit": 2400,
+      "peak_visits": 0,
+      "skipped": 0,
+      "drawn": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hit_updates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "all4_updates": 0
+    },
+    {
+      "label": "economy",
+      "seconds": 12.000423,
+      "game_seconds": 12.000369,
+      "frames": 360,
+      "fps": 29.999,
+      "frame_p50_ms": 33.3244,
+      "frame_p95_ms": 33.9759,
+      "frame_p99_ms": 34.0702,
+      "frame_max_ms": 34.2368,
+      "updates": 240,
+      "update_hz": 19.999,
+      "update_p50_us": 453.8,
+      "update_p95_us": 662.297,
+      "target_hz": 20.0,
+      "side": 81,
+      "visit_limit": 2400,
+      "peak_visits": 2400,
+      "skipped": 359,
+      "drawn": [
+        2092,
+        193,
+        747,
+        443
+      ],
+      "hit_updates": [
+        240,
+        193,
+        240,
+        240
+      ],
+      "all4_updates": 193
+    },
+    {
+      "label": "balanced",
+      "seconds": 12.000814,
+      "game_seconds": 12.000907,
+      "frames": 360,
+      "fps": 29.998,
+      "frame_p50_ms": 33.3365,
+      "frame_p95_ms": 34.0246,
+      "frame_p99_ms": 34.2819,
+      "frame_max_ms": 34.4961,
+      "updates": 300,
+      "update_hz": 24.998,
+      "update_p50_us": 507.299,
+      "update_p95_us": 881.299,
+      "target_hz": 25.0,
+      "side": 113,
+      "visit_limit": 6200,
+      "peak_visits": 6195,
+      "skipped": 183,
+      "drawn": [
+        3581,
+        241,
+        1384,
+        689
+      ],
+      "hit_updates": [
+        300,
+        241,
+        300,
+        300
+      ],
+      "all4_updates": 241
+    },
+    {
+      "label": "detail",
+      "seconds": 12.00125,
+      "game_seconds": 12.000829,
+      "frames": 360,
+      "fps": 29.997,
+      "frame_p50_ms": 33.333,
+      "frame_p95_ms": 33.6693,
+      "frame_p99_ms": 33.9332,
+      "frame_max_ms": 37.3363,
+      "updates": 360,
+      "update_hz": 29.997,
+      "update_p50_us": 803.299,
+      "update_p95_us": 1336.601,
+      "target_hz": 30.0,
+      "side": 145,
+      "visit_limit": 14500,
+      "peak_visits": 12788,
+      "skipped": 0,
+      "drawn": [
+        4482,
+        289,
+        1692,
+        841
+      ],
+      "hit_updates": [
+        360,
+        289,
+        360,
+        360
+      ],
+      "all4_updates": 289
+    }
+  ],
+  "run": "warmup=3.00 duration=12.00 platform=WindowsEditor",
+  "complete": true
+}
