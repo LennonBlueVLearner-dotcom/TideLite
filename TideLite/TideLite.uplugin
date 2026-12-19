@@ -1,0 +1,16 @@
+{
+    "FileVersion": 3,
+    "Version": 2,
+    "VersionName": "0.2.0",
+    "FriendlyName": "TideLite",
+    "Description": "Mobile-oriented analytic ocean and budgeted local interactions.",
+    "Category": "Rendering",
+    "CanContainContent": false,
+    "IsBetaVersion": true,
+    "Modules": [
+        { "Name": "TideLite", "Type": "Runtime", "LoadingPhase": "Default" }
+    ],
+    "Plugins": [
+        { "Name": "ProceduralMeshComponent", "Enabled": true }
+    ]
+}
